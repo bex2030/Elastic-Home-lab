@@ -1,14 +1,12 @@
-# Elastic-Home-lab
-
 # Elastic SIEM Home Lab
 
-## 1. Overview
+## 1. نظرة عامة
 
 يهدف هذا المشروع إلى بناء بيئة SOC Home Lab باستخدام Elastic Security (SIEM) لجمع السجلات الأمنية وتحليلها، وكتابة Detection Rules ومراقبة الأحداث الأمنية داخل بيئة Active Directory.
 
 تم تثبيت Elastic Stack مباشرة على الجهاز الشخصي باستخدام Windows 11 دون الحاجة إلى Virtual Machine إضافية.
 
-## 2. Lab Environment
+## 2. بيئة المختبر
 
 | Component | Details |
 |-----------|---------|
@@ -23,7 +21,7 @@
 | Deployment | Self-Managed |
 | JVM Heap | 2 GB (Target) |
 
-## 3. Elastic Stack Components
+## 3. مكونات Elastic Stack
 
 | Component | Function |
 |-----------|----------|
@@ -33,7 +31,7 @@
 | Elastic Agent | جمع السجلات وإرسالها إلى Elasticsearch |
 | Fleet | إدارة Elastic Agents بشكل مركزي |
 
-## 4. Download
+## 4. تحميل الملفات
 
 تحميل نسخة Windows x86_64 بصيغة ZIP لكلا المكونين بنفس الإصدار.
 
@@ -48,7 +46,7 @@
 - [Kibana](https://www.elastic.co/downloads/kibana)
 - [Elastic Documentation](https://www.elastic.co/docs)
 
-## 5. Verify File Hash (SHA-512)
+## 5. التحقق من سلامة الملفات باستخدام SHA-512
 
 للتحقق من سلامة الملفات بعد التحميل، يمكن استخراج SHA-512 Hash باستخدام PowerShell ومقارنته بالقيمة الرسمية من موقع Elastic.
 
@@ -71,7 +69,7 @@ Get-FileHash "$env:USERPROFILE\Downloads\kibana-9.6.0-windows-x86_64.zip" -Algor
 
 يجب أن تتطابق قيمة الـ Hash مع القيمة الرسمية قبل متابعة التثبيت.
 
-## 6. Installation
+## 6. التثبيت
 
 بعد تحميل الملفات يتم فك الضغط عنها ووضعها داخل مجلد واحد.
 
@@ -101,7 +99,7 @@ Elactec/
 
 > تأكد أن مجلد bin موجود مباشرة داخل مجلد كل برنامج، وعدّل أسماء المجلدات عند الحاجة.
 
-## 7. Configure Elasticsearch Memory
+## 7. ضبط ذاكرة Elasticsearch
 
 يستخدم Elasticsearch Java Virtual Machine (JVM)، ويتم تحديد حجم Heap Memory تلقائيًا حسب موارد الجهاز بشكل افتراضي.
 
@@ -142,7 +140,7 @@ Get-Content .\config\jvm.options.d\heap.options
 
 > يتطلب تطبيق الإعدادات إعادة تشغيل Elasticsearch. قد يتجاوز استهلاك العملية الإجمالي 2GB بسبب الذاكرة المستخدمة خارج JVM Heap.
 
-## 8. Start Elasticsearch
+## 8. تشغيل Elasticsearch
 
 فتح PowerShell وتنفيذ الأوامر التالية:
 
@@ -181,7 +179,7 @@ Cluster health status changed from [YELLOW] to [GREEN]
 
 https://localhost:9200
 
-## 9. Generate Enrollment Token
+## 9. إنشاء رمز تسجيل Kibana
 
 يستخدم Enrollment Token لربط Kibana مع Elasticsearch أثناء الإعداد الأولي.
 
@@ -197,7 +195,7 @@ cd "$env:USERPROFILE\Downloads\Elactec\elasticsearch-9.6.0"
 
 يتم نسخ التوكن الناتج واستخدامه في واجهة Kibana.
 
-## 10. Configure Elastic Password
+## 10. تعيين كلمة مرور elastic
 
 اسم المستخدم الافتراضي:
 
@@ -241,7 +239,7 @@ Re-enter password for [elastic]:
 
 يجب أن يكون Elasticsearch قيد التشغيل أثناء إعادة تعيين كلمة المرور.
 
-## 11. Start Kibana
+## 11. تشغيل Kibana
 
 فتح نافذة PowerShell جديدة مع إبقاء Elasticsearch قيد التشغيل.
 
@@ -255,7 +253,7 @@ cd "$env:USERPROFILE\Downloads\Elactec\kibana-9.6.0"
 
 http://localhost:5601
 
-## 12. Connect Kibana to Elasticsearch
+## 12. ربط Kibana بـ Elasticsearch
 
 عند الدخول إلى Kibana لأول مرة تظهر صفحة:
 
@@ -285,7 +283,7 @@ cd "$env:USERPROFILE\Downloads\Elactec\kibana-9.6.0"
 
 > تتم عملية الربط مرة واحدة فقط طالما بقيت إعدادات الاتصال محفوظة.
 
-## 13. Login to Kibana
+## 13. تسجيل الدخول إلى Kibana
 
 بعد نجاح عملية الربط تظهر صفحة تسجيل الدخول.
 
@@ -307,7 +305,7 @@ Explore on my own
 Security
 ```
 
-## 14. Configure Kibana Encryption Keys
+## 14. إعداد مفاتيح التشفير في Kibana
 
 ### Problem
 
@@ -364,7 +362,7 @@ cd "$env:USERPROFILE\Downloads\Elactec\kibana-9.6.0"
 
 > يجب الاحتفاظ بمفاتيح التشفير وعدم تغييرها دون الحاجة أو رفعها إلى GitHub.
 
-## 15. Elastic Security Main Interface
+## 15. واجهة Elastic Security
 
 بعد نجاح التثبيت والربط يمكن الوصول إلى Elastic Security من القائمة الجانبية.
 
@@ -397,7 +395,7 @@ cd "$env:USERPROFILE\Downloads\Elactec\kibana-9.6.0"
 | Cloud Security Posture | تقييم الوضع الأمني للبيئات السحابية |
 | Cloud Native Vulnerability Management | إدارة الثغرات في البيئات السحابية |
 
-## 16. Daily Startup
+## 16. التشغيل اليومي
 
 بعد الانتهاء من الإعداد الأولي لا توجد حاجة لإعادة إنشاء Enrollment Token أو Verification Code في كل مرة.
 
@@ -435,7 +433,7 @@ Ctrl + C
 
 داخل كل نافذة، مع إيقاف Kibana أولًا ثم Elasticsearch.
 
-## 17. Default Ports
+## 17. المنافذ الافتراضية
 
 | Service | Port | Protocol |
 |---------|------|----------|
@@ -444,9 +442,9 @@ Ctrl + C
 | Kibana | 5601 | HTTP |
 | Fleet Server | 8220 | HTTPS |
 
-> Fleet Server لم يتم إعداده في هذه المرحلة.
+> تم إعداد Fleet Server في القسم 21.
 
-## 18. Important Configuration Files
+## 18. ملفات الإعداد المهمة
 
 | File | Function |
 |------|----------|
@@ -456,7 +454,171 @@ Ctrl + C
 | jvm.options.d/heap.options | إعدادات JVM Heap المخصصة |
 | http_ca.crt | شهادة CA الخاصة باتصال Elasticsearch عبر HTTPS |
 
-## 19. Project Progress
+## 19. مراقبة بيئة Active Directory
+
+ربطت خادم الدومين `DC-01` في بيئة `cyber.local` بمنصة Elastic على جهاز Windows 11. كان اختبار الربط هو العثور على حدث من سجل Security الخاص بالخادم داخل Kibana.
+
+| الجهاز | الدور | الحالة |
+|---|---|---|
+| Windows 11 Host | Elasticsearch وKibana | يعمل |
+| DC-01 | Windows Server 2022، Active Directory وElastic Agent | وصلت سجلاته |
+| WIN10-01 | جهاز مستخدم داخل الدومين | الخطوة القادمة |
+
+### كيف تنتقل البيانات؟
+
+- **الإدارة** — نحدد سياسة الجمع في Kibana عبر Fleet. يتصل Elastic Agent بخادم Fleet Server للحصول على السياسة وإرسال حالة الجهاز.
+- **السجلات** — يقرأ Agent الأحداث من Windows Event Log ويرسلها إلى المخرج المحدد في السياسة، وهو Elasticsearch في الإعداد المباشر. نستخدم Kibana للبحث فيها.
+
+لهذا نتحقق من اتصال Agent ومن وصول حدث فعلي بشكل منفصل.
+
+## 20. إعداد شبكة VMware واختبار الاتصال
+
+في شبكة VMware NAT نستخدم عنوان محول VMnet8 على الجهاز الأساسي للوصول إليه من الأجهزة الافتراضية. للتحقق من العنوان على Windows 11 افتح PowerShell وشغّل الأمر التالي.
+
+```powershell
+Get-NetIPAddress -AddressFamily IPv4 |
+    Where-Object InterfaceAlias -Like '*VMnet8*' |
+    Select-Object InterfaceAlias, IPAddress
+```
+
+كان عنوان المحول في اللاب `192.168.121.1`. قد يتغير عند إعادة إعداد VMware. العنوان `localhost` داخل DC-01 يشير إلى السيرفر نفسه.
+
+بعد تشغيل الخدمات، اختبر الاتصال من DC-01. المثال يفترض تشغيل Fleet Server على الجهاز الأساسي. غيّر عنوانه حسب الإعداد الظاهر في Fleet.
+
+```powershell
+$FleetHost = '192.168.121.1'
+$ElasticHost = '192.168.121.1'
+Test-NetConnection -ComputerName $FleetHost -Port 8220
+Test-NetConnection -ComputerName $ElasticHost -Port 9200
+```
+
+| المنفذ | الاستخدام |
+|---|---|
+| 8220 | اتصال Agent بخادم Fleet Server |
+| 9200 | إرسال الأحداث إلى Elasticsearch عند استخدام المخرج المباشر |
+| 5601 | الوصول إلى واجهة Kibana من المتصفح |
+
+تعني `TcpTestSucceeded : True` نجاح اتصال TCP فقط. يبقى التحقق من شهادة TLS وصلاحية التسجيل. احصر قواعد Windows Firewall في شبكة اللاب والأجهزة المطلوبة.
+
+## 21. إعداد Fleet Server
+
+1. افتح Kibana وابحث عن **Fleet** ثم اختر **Add Fleet Server** عند إعداد أول خادم.
+2. اختر سياسة Fleet Server وحدد عنوان HTTPS الذي تستطيع الأجهزة الافتراضية الوصول إليه، مثل `https://<fleet-host>:8220`.
+3. استخدم اسمًا أو عنوانًا مدرجًا في شهادة الخادم. جهّز شهادة CA الموثوقة على الأجهزة التي تحتاجها.
+4. أنشئ Service Token من المعالج، ثم اختر Windows إذا كان الجهاز المستضيف يعمل بنظام Windows.
+5. نفّذ الأمر الذي يولّده المعالج على الجهاز المستضيف بصلاحيات Administrator. يحتوي الأمر على إعدادات ربط Fleet Server بـ Elasticsearch.
+6. انتظر ظهور **Fleet Server connected**. ظهرت هذه الرسالة في اللاب، ثم انتقلت إلى **Continue enrolling Elastic Agent**.
+7. راجع **Fleet → Settings → Fleet Server hosts** ثم **Outputs**. تأكد أن عنوان Elasticsearch في المخرج متاح من DC-01 وأن إعداد الثقة بشهادة Elasticsearch موجود في المخرج.
+
+> رمز تسجيل Kibana في القسم 9 مخصص لربط Kibana. يستخدم Fleet Server رمز خدمة، بينما يستخدم Agent على DC-01 رمز تسجيل مرتبطًا بسياسة الجهاز. تُولّد هذه القيم محليًا وتُحفظ خارج المستودع.
+
+## 22. إعداد سياسة جمع سجلات Windows
+
+من **Fleet → Agent policies** أنشئ سياسة لخوادم Windows أو اختر السياسة المستخدمة للسيرفر. مثال للاسم `Windows-Servers`.
+
+1. افتح السياسة وراجع **System** ضمن Integrations. أضفها إذا لم تكن موجودة.
+2. راجع قنوات Windows Event Logs المطلوبة ثم احفظ التغييرات.
+3. تحقق من ارتباط DC-01 بنفس السياسة بعد التسجيل.
+
+| القناة | أمثلة على البيانات | مثال على data stream |
+|---|---|---|
+| Security | نجاح وفشل تسجيل الدخول | `logs-system.security-*` |
+| System | حالة الخدمات وأحداث النظام | `logs-system.system-*` |
+| Application | أخطاء التطبيقات | `logs-system.application-*` |
+
+يمكن إضافة **Windows Integration** لاحقًا لجمع قنوات متخصصة مثل Sysmon بعد تثبيته وتفعيله. الحدث الذي تحققت منه في هذه المرحلة هو فشل تسجيل الدخول من قناة Security.
+
+## 23. تثبيت Elastic Agent على DC-01
+
+1. من **Fleet → Agents → Add agent** اختر سياسة السيرفر ثم **Enroll in Fleet**.
+2. اختر Windows وانسخ أوامر التنزيل وفك الضغط التي تعرضها الواجهة للإصدار المتوافق.
+3. افتح PowerShell بصلاحيات Administrator داخل DC-01 وانتقل إلى مجلد Agent بعد فك الضغط.
+4. شغّل أمر التسجيل الذي ولّدته Fleet. المثال التالي يوضح شكل الأمر عند استخدام ملف CA محلي خاص بخادم Fleet.
+
+```powershell
+.\elastic-agent.exe install --url="https://<fleet-host>:8220" --enrollment-token="<POLICY_ENROLLMENT_TOKEN>" --certificate-authorities="C:\Elastic\certs\fleet-ca.crt"
+```
+
+استبدل القيم والمسار حسب بيئتك. بعد التثبيت تحقق من الخدمة وحالة المكونات.
+
+```powershell
+Get-Service -Name 'Elastic Agent'
+& 'C:\Program Files\Elastic\Agent\elastic-agent.exe' status
+```
+
+من **Fleet → Agents** ابحث عن `DC-01` وراجع **Status** و**Last check-in** واسم السياسة. الحالة المتوقعة هي **Healthy**.
+
+## 24. التحقق من وصول سجلات Windows إلى Kibana
+
+### Windows Overview
+
+افتح **Dashboards** وابحث عن **Windows Overview**. اختر آخر 15 دقيقة عند اختبار حدث جديد أو حدد فترة تشمل وقت التجربة. استخدم فلتر الجهاز لعزل أحداث DC-01 ثم افتح **Discover** لمراجعة السجلات الفردية.
+
+### Discover — KQL
+
+اختر Data View يشمل `logs-*` واستخدم وضع KQL. ابدأ بعرض كل أحداث Agent.
+
+```kql
+agent.name : "DC-01"
+```
+
+بعد ظهور النتائج استخدم الفلتر الذي اختبرته في اللاب.
+
+```kql
+agent.name : "DC-01" and event.code : "4625"
+```
+
+### Discover — ES|QL
+
+في وضع ES|QL يمكن تحديد مصدر البيانات والأعمدة وترتيب النتائج في استعلام واحد.
+
+```esql
+FROM logs-*
+| WHERE agent.name == "DC-01" AND event.code == "4625"
+| KEEP @timestamp, agent.name, host.name, event.code, user.name, source.ip, message
+| SORT @timestamp DESC
+| LIMIT 50
+```
+
+### نتيجة التجربة
+
+ظهر في Kibana سجل بتاريخ 15 ديسمبر 2026 يحمل القيم التالية.
+
+| Field | Value | المعنى |
+|---|---|---|
+| `agent.name` | `DC-01` | الجهاز الذي جمع الحدث |
+| `event.code` | `4625` | فشل تسجيل الدخول |
+| `user.name` | `Administrator` | الحساب المستهدف بالمحاولة |
+| `source.ip` | `127.0.0.1` | عنوان Loopback كما ظهر في السجل |
+
+تؤكد النتيجة وصول الحدث من السيرفر وإمكانية البحث فيه. لا يكفي حدث واحد لاستنتاج وجود هجوم أو تحديد جهاز خارجي. لفهم السبب افتح تفاصيل الحدث وراجع `winlog.event_data.LogonType` و`Status` و`SubStatus` عند توفرها.
+
+للمقارنة مع المصدر، شغّل الأمر التالي على DC-01 ثم طابق وقت الحدث والحساب مع Kibana مع مراعاة المنطقة الزمنية.
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 5 |
+    Select-Object TimeCreated, Id, MachineName, Message
+```
+
+## 25. تشخيص مشاكل الربط
+
+| المشكلة | ما الذي أراجعه؟ |
+|---|---|
+| فشل الاتصال بالمنفذ 8220 | عنوان Fleet Server وحالة الخدمة وقواعد الجدار الناري بين الجهازين |
+| خطأ في شهادة TLS | تطابق اسم المضيف مع الشهادة وثقة الجهاز في CA الخاصة بالخدمة |
+| Agent يظهر Healthy ولا توجد سجلات | عنوان Output على المنفذ 9200، شهادة Elasticsearch، سياسة الجهاز وقناة Security |
+| تظهر أحداث في Discover واللوحة فارغة | الفترة الزمنية وفلاتر اللوحة ومصدر بياناتها |
+| لا يظهر 4625 | وجود الحدث في Event Viewer على نفس الجهاز وتفعيل تدقيق فشل تسجيل الدخول |
+
+## 26. الخطوة القادمة — ربط WIN10-01
+
+الخطوة القادمة هي تسجيل جهاز Windows 10 باستخدام **Add agent**. يمكن إعادة استخدام سياسة السيرفر إذا كانت متطلبات الجمع متطابقة أو إنشاء سياسة منفصلة لأجهزة المستخدمين. لا نحتاج إلى تثبيت Fleet Server إضافي. بعد التسجيل نتحقق من حالة الجهاز ثم نبحث عن سجلاته بهذا الفلتر.
+
+```kql
+agent.name : "WIN10-01"
+```
+
+## 27. تقدم المشروع
 
 - [x] Download Elasticsearch
 - [x] Download Kibana
@@ -468,17 +630,21 @@ Ctrl + C
 - [x] Configure Encryption Keys
 - [x] Access Elastic Security
 - [ ] Verify JVM Heap Configuration
-- [ ] Configure Fleet Server
-- [ ] Deploy Elastic Agent
-- [ ] Connect Domain Controller (DC-01)
+- [x] Configure Fleet Server
+- [x] Deploy Elastic Agent
+- [x] Connect Domain Controller (DC-01)
 - [ ] Connect Windows Client (WIN10-01)
-- [ ] Collect Windows Event Logs
+- [x] Collect Windows Event Logs
 - [ ] Configure Sysmon
 - [ ] Create Custom Detection Rules
 - [ ] Configure Alerts
 - [ ] Build Custom Dashboards
 
-## 20. References
+## 28. المراجع
+
+- [Fleet Server](https://www.elastic.co/docs/reference/fleet/add-fleet-server-on-prem)
+- [Elastic Agent](https://www.elastic.co/docs/reference/fleet/install-fleet-managed-elastic-agent)
+- [System Integration](https://www.elastic.co/docs/reference/integrations/system)
 
 - [Elastic Documentation](https://www.elastic.co/docs)
 - [Install Elasticsearch on Windows](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-with-zip-on-windows)
@@ -489,7 +655,7 @@ Ctrl + C
 
 ---
 
-## Author
+## صاحب المشروع
 
 **Osama Aljohani**
 
